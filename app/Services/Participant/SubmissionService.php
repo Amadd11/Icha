@@ -56,6 +56,16 @@ class SubmissionService
         $isAbstractRevisionRequired = $abstracts->where('status', 'revision_required')->isNotEmpty();
         $userCode = 'ICHA-' . str_pad($user->id, 4, '0', STR_PAD_LEFT);
 
+        $attendanceMode = $registration?->registrationFee?->mode; // 'online' | 'offline' | null
+        $isOnline = $attendanceMode === 'online';
+
+        $zoomLink = null;
+        if ($isOnline) {
+            $zoomLink = empty($activeConference?->zoom_link)
+                ? 'Coming Soon.'
+                : ($isPaid ? $activeConference->zoom_link : 'Unlocked after payment');
+        }
+
         $formattedAbstracts = $abstracts->map(fn($abstract) => $this->formatAbstractForParticipant($abstract));
 
         return [
@@ -71,7 +81,10 @@ class SubmissionService
                 'isAbstractAccepted'         => $isAbstractAccepted,
                 'isAbstractRevisionRequired' => $isAbstractRevisionRequired,
                 'hasPaid'                    => $isPaid,
-                'zoomLink'                   => 'Coming Soon.',
+                'attendanceMode'             => $attendanceMode,
+                'isOnline'                   => $isOnline,
+                'zoomLink'                   => $zoomLink,
+                'venue'                      => $activeConference?->venue,
             ],
             'userSummary'      => [
                 'name'         => $user->name,

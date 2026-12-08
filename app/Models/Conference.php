@@ -36,6 +36,7 @@ class Conference extends Model
         'bank_account_holder',
         'bank_instructions',
         'abstract_template',
+        'zoom_link',
         'status',
         'is_active',
     ];

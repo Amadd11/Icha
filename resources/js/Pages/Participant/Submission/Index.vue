@@ -714,9 +714,33 @@ function downloadTemplate() {
                                 </span>
                             </div>
 
-                            <div class="flex items-center justify-between text-xs font-semibold">
-                                <span class="text-purple-200">Zoom Link:</span>
-                                <span class="text-amber-300 font-bold">{{ props.statusChecklist?.zoomLink }}</span>
+                            <!-- Attendance Mode: Online (Zoom) vs Offline (Onsite Venue) -->
+                            <div v-if="props.statusChecklist?.isOnline" class="flex items-center justify-between text-xs font-semibold gap-2">
+                                <span class="text-purple-200 shrink-0">Zoom Link:</span>
+                                <a
+                                    v-if="props.statusChecklist?.zoomLink && (props.statusChecklist.zoomLink.startsWith('http://') || props.statusChecklist.zoomLink.startsWith('https://'))"
+                                    :href="props.statusChecklist.zoomLink"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    class="inline-flex items-center gap-1 text-amber-300 hover:text-amber-200 underline font-bold cursor-pointer transition truncate max-w-[170px]"
+                                    title="Open Zoom Meeting"
+                                >
+                                    <span>Join Meeting</span>
+                                    <span class="material-symbols-outlined text-[13px]">open_in_new</span>
+                                </a>
+                                <span v-else class="text-amber-300 font-bold text-right">{{ props.statusChecklist?.zoomLink || 'Coming Soon.' }}</span>
+                            </div>
+
+                            <div v-else-if="props.statusChecklist?.attendanceMode === 'offline'" class="flex items-center justify-between text-xs font-semibold gap-2">
+                                <span class="text-purple-200 shrink-0">Attendance:</span>
+                                <span class="text-emerald-400 font-bold text-right truncate" :title="props.statusChecklist?.venue || 'Onsite Venue'">
+                                    Onsite ({{ props.statusChecklist?.venue || 'Venue' }})
+                                </span>
+                            </div>
+
+                            <div v-else class="flex items-center justify-between text-xs font-semibold gap-2">
+                                <span class="text-purple-200 shrink-0">Attendance:</span>
+                                <span class="text-purple-300 font-medium text-[11px] text-right">Package Pending</span>
                             </div>
                         </div>
 

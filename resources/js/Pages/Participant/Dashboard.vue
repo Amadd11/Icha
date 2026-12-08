@@ -1,4 +1,5 @@
 <script setup>
+import { computed } from 'vue';
 import { Head, Link } from '@inertiajs/vue3';
 import ParticipantLayout from '@/Layouts/ParticipantLayout.vue';
 import ParticipantProgress from '@/Components/Dashboard/ParticipantProgress.vue';
@@ -17,6 +18,18 @@ const props = defineProps({
     nextAction: Object,
     nearestDeadline: Object,
 });
+
+const isPaid = computed(() => {
+    return props.paymentStatus === 'paid' || props.paymentStatus === 'verified' || props.payment?.status === 'verified';
+});
+
+const attendanceMode = computed(() => {
+    const fee = props.activeRegistration?.registrationFee || props.activeRegistration?.registration_fee;
+    return fee?.mode || null;
+});
+
+const isOnline = computed(() => attendanceMode.value === 'online');
+const isOffline = computed(() => attendanceMode.value === 'offline');
 </script>
 
 <template>
@@ -63,10 +76,64 @@ const props = defineProps({
                 <Link
                     v-if="props.nextAction.url"
                     :href="props.nextAction.url"
-                    class="inline-flex shrink-0 items-center justify-center rounded-2xl bg-gold hover:bg-gold-dark px-6 py-3 text-xs font-black text-slate-950 transition-all duration-300 hover:shadow-md hover:-translate-y-0.5 cursor-pointer"
+                    class="inline-flex shrink-0 items-center justify-center rounded-2xl bg-gold hover:bg-gold-dark px-6 py-3 text-xs font-semibold text-slate-950 transition-all duration-300 hover:shadow-md hover:-translate-y-0.5 cursor-pointer"
                 >
                     {{ props.nextAction.button_label }} 
                 </Link>
+            </div>
+
+            <!-- Online Conference / Zoom Meeting Banner (Active when paid and selected online package) -->
+            <div
+                v-if="isPaid && isOnline && props.activeConference?.zoom_link"
+                class="animate-fade-in-scale animation-delay-100 rounded-3xl border-2 border-emerald-200/90 bg-emerald-50/80 p-5 md:p-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 shadow-sm"
+            >
+                <div class="flex items-center gap-4">
+                    <div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-emerald-600 text-white shadow-md">
+                        <span class="material-symbols-outlined text-[26px]">videocam</span>
+                    </div>
+                    <div>
+                        <div class="flex items-center gap-2">
+                            <h3 class="text-sm font-black text-emerald-950">Online Conference / Zoom Link</h3>
+                            <span class="inline-flex items-center rounded-full bg-emerald-100 text-emerald-800 px-2 py-0.5 text-[10px] font-black uppercase tracking-wider border border-emerald-200">
+                                Active Room
+                            </span>
+                        </div>
+                        <p class="text-xs text-emerald-800 mt-0.5 font-medium">Tautan resmi konferensi virtual dan sesi presentasi online {{ props.activeConference?.title || 'ICHA' }}.</p>
+                    </div>
+                </div>
+
+                <a
+                    :href="props.activeConference.zoom_link"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="inline-flex shrink-0 items-center justify-center gap-2 rounded-2xl bg-emerald-600 hover:bg-emerald-700 px-6 py-3 text-xs font-semibold text-white transition-all cursor-pointer shadow-sm hover:shadow"
+                >
+                    <span>Join Zoom Meeting</span>
+                    <span class="material-symbols-outlined text-[16px]">open_in_new</span>
+                </a>
+            </div>
+
+            <!-- Onsite Conference / Venue Pass Banner (Active when paid and selected offline package) -->
+            <div
+                v-else-if="isPaid && isOffline && (props.activeConference?.venue || props.activeConference?.city)"
+                class="animate-fade-in-scale animation-delay-100 rounded-3xl border-2 border-sky-200/90 bg-sky-50/80 p-5 md:p-6 flex items-center gap-4 shadow-sm"
+            >
+                <div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-sky-600 text-white shadow-md">
+                    <span class="material-symbols-outlined text-[26px]">location_on</span>
+                </div>
+                <div>
+                    <div class="flex items-center gap-2">
+                        <h3 class="text-sm font-black text-sky-950">Onsite Conference / Venue Location</h3>
+                        <span class="inline-flex items-center rounded-full bg-sky-100 text-sky-800 px-2 py-0.5 text-[10px] font-black uppercase tracking-wider border border-sky-200">
+                            Offline Pass Confirmed
+                        </span>
+                    </div>
+                    <p class="text-xs text-sky-900 mt-0.5 font-medium">
+                        <span class="font-bold">{{ props.activeConference?.venue }}</span>
+                        <span v-if="props.activeConference?.address"> — {{ props.activeConference.address }}</span>
+                        <span v-if="props.activeConference?.city">, {{ props.activeConference.city }}</span>
+                    </p>
+                </div>
             </div>
 
             <!-- Sequential Journey Stage Tracker -->
@@ -91,8 +158,8 @@ const props = defineProps({
                         style="animation-delay: 280ms"
                         title="Payment Receipt"
                         :status="props.paymentStatus || 'unpaid'"
-                        :description="props.paymentStatus === 'verified' ? ('Approved: ' + (props.payment?.verified_at ? formatDateTime(props.payment.verified_at) : 'Confirmed')) : (props.paymentStatus === 'pending' ? ('Submitted: ' + formatDateTime(props.payment?.paid_at || props.payment?.created_at)) : (props.abstract?.status === 'accepted' ? 'Payment Unlocked - Select package & pay' : (props.activeRegistration ? 'Upload payment receipt to verify' : ($page.props.auth?.user?.is_presenter ? 'Unlocked after abstract acceptance' : 'Select ticket package & proceed to payment'))))"
-                        :variant="props.paymentStatus === 'verified' ? 'success' : (props.paymentStatus === 'pending' ? 'warning' : 'default')"
+                        :description="isPaid ? ('Approved: ' + (props.payment?.verified_at ? formatDateTime(props.payment.verified_at) : 'Confirmed')) : (props.paymentStatus === 'waiting_verification' || props.paymentStatus === 'pending' ? ('Submitted: ' + formatDateTime(props.payment?.paid_at || props.payment?.created_at)) : (props.abstract?.status === 'accepted' ? 'Payment Unlocked - Select package & pay' : (props.activeRegistration ? 'Upload payment receipt to verify' : ($page.props.auth?.user?.is_presenter ? 'Unlocked after abstract acceptance' : 'Select ticket package & proceed to payment'))))"
+                        :variant="isPaid ? 'success' : (props.paymentStatus === 'waiting_verification' || props.paymentStatus === 'pending' ? 'warning' : 'default')"
                     />
 
                     <!-- Presenter Only Cards -->

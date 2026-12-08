@@ -35,6 +35,7 @@ const form = useForm({
     address:            props.conference?.address     ?? '',
     city:               props.conference?.city        ?? 'Surabaya',
     country:            props.conference?.country     ?? 'Indonesia',
+    zoom_link:          props.conference?.zoom_link   ?? '',
     theme:               props.conference?.theme               ?? '',
     email:               props.conference?.email               ?? '',
     bank_name:                props.conference?.bank_name                ?? 'Bank JATIM',
@@ -306,6 +307,35 @@ function submit() {
                                 <label class="mb-1.5 block text-xs font-bold uppercase tracking-wider text-slate-700">Country</label>
                                 <input v-model="form.country" type="text" class="admin-input" placeholder="Indonesia" />
                                 <p v-if="form.errors.country" class="mt-1 text-xs text-red-500 font-semibold">{{ form.errors.country }}</p>
+                            </div>
+
+                            <!-- Online / Zoom Meeting Link -->
+                            <div class="sm:col-span-2 pt-2 border-t border-slate-100">
+                                <div class="flex items-center justify-between mb-1">
+                                    <h3 class="text-xs font-bold text-slate-800 uppercase tracking-wider flex items-center gap-1.5">
+                                        <span class="material-symbols-outlined text-purple-600 text-[18px]">videocam</span>
+                                        Online Meeting / Zoom
+                                    </h3>
+                                    <span class="text-[10px] text-purple-700 font-bold bg-purple-50 px-2 py-0.5 rounded-full border border-purple-200">
+                                        Participant Portal
+                                    </span>
+                                </div>
+                                <p class="text-[11px] text-slate-500 mb-2">Tautan Zoom ini otomatis ditampilkan pada dashboard dan portal peserta yang pembayarannya telah terverifikasi/lunas.</p>
+                            </div>
+
+                            <div class="sm:col-span-2">
+                                <label class="mb-1.5 block text-xs font-bold uppercase tracking-wider text-slate-700">Zoom Meeting Link (URL)</label>
+                                <div class="relative flex items-center">
+                                    <span class="material-symbols-outlined absolute left-3.5 text-slate-400 text-[18px] pointer-events-none">link</span>
+                                    <input
+                                        v-model="form.zoom_link"
+                                        type="url"
+                                        class="admin-input !pl-10 text-xs"
+                                        placeholder="https://zoom.us/j/1234567890?pwd=..."
+                                    />
+                                </div>
+                                <p v-if="form.errors.zoom_link" class="mt-1 text-xs text-red-500 font-semibold">{{ form.errors.zoom_link }}</p>
+                                <span class="mt-1 block text-[11px] text-slate-400">Kosongkan jika tautan Zoom belum siap (akan berstatus "Coming Soon" di portal peserta).</span>
                             </div>
                         </div>
                     </div>

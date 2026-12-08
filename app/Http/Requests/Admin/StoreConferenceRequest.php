@@ -36,6 +36,7 @@ class StoreConferenceRequest extends FormRequest
             'bank_account_holder' => ['nullable', 'string', 'max:150'],
             'bank_instructions'   => ['nullable', 'string'],
             'abstract_template'   => ['nullable', 'file', 'mimes:doc,docx,pdf', 'max:20480'],
+            'zoom_link'           => ['nullable', 'string', 'max:500'],
             'status'              => ['required', 'in:draft,active,archived'],
             'is_active'           => ['boolean'],
         ];
