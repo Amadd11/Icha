@@ -50,7 +50,7 @@ const displayStats = computed(() => {
     if (sponsorsCount > 0) {
         list.push({ value: sponsorsCount.toString(), label: "Partners & Sponsors" });
     } else {
-        list.push({ value: "3", label: "Host Institutions" });
+        list.push({ value: "4", label: "Host Institutions" });
     }
 
     return list;

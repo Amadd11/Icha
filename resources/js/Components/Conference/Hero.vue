@@ -244,11 +244,12 @@ const abstractSchedule = computed(() => {
 
             <!-- Hosted By (Fade In 6) -->
             <div class="flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-6 mt-2 animate-fade-in-up delay-750 opacity-0">
-                <span class="text-xs font-bold uppercase tracking-[0.2em] text-purple-300/80">Hosted by</span>
+                <span class="text-xs font-bold uppercase tracking-[0.2em] text-purple-300/80 shrink-0">Hosted by</span>
                 <div class="flex flex-wrap items-center gap-5 sm:gap-6">
                     <img src="/assets/logo/logo-pipmarsi.png" alt="PIPMARSI" class="h-10 md:h-12 lg:h-14 w-auto object-contain drop-shadow-md transition-transform hover:scale-105" />
                     <img src="/assets/logo/logo-umsura.png" alt="UMSURA" class="h-10 md:h-12 lg:h-14 w-auto object-contain drop-shadow-md transition-transform hover:scale-105" />
                     <img src="/assets/logo/logo-ub.png" alt="Universitas Brawijaya" class="h-10 md:h-12 lg:h-14 w-auto object-contain drop-shadow-md transition-transform hover:scale-105" />
+                    <img src="/assets/logo/logo-umy.png" alt="Universitas Muhammadiyah Yogyakarta" class="h-10 md:h-12 lg:h-14 w-auto object-contain drop-shadow-md transition-transform hover:scale-105" />
                 </div>
             </div>
 

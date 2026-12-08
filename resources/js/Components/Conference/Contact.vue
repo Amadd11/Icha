@@ -65,7 +65,7 @@ import SectionHeading from "@/Components/UI/SectionHeading.vue";
                         <p class="text-xs text-slate-500 mt-1">Organizing committee & partners</p>
                     </div>
                     <div class="pt-2 border-t border-slate-100 text-xs font-semibold text-slate-700 leading-relaxed">
-                        Organized by <strong>PIPMARSI</strong> in collaboration with <strong>UMSURA</strong> & <strong>Universitas Brawijaya</strong>.
+                        Organized by <strong>PIPMARSI</strong> in collaboration with <strong>UMSURA</strong>, <strong>Universitas Brawijaya</strong> &amp; <strong>Universitas Muhammadiyah Yogyakarta</strong>.
                     </div>
                 </div>
             </div>
